@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 072dfa44a806e5d4f80fb1c35a1efeed, type: 3}
+  m_Name: BS-3 Bullets Ballistic
+  m_EditorClassIdentifier: 
+  id: m_base_3_bulletsBallistic
+  resourcesAddresses:
+  - Mutations/3_Bullet Speed and Lifetime buff
+  localizedName:
+    _key: Modules/BASE3_NAME
+  localizedDescription:
+    _key: Modules/BASE3_DESCRIPTION
+  icon: {fileID: -6644556464896919635, guid: 47a87223406d6d142bf7f868b84d3006, type: 3}
+  rarity: 0
+  choiceWeight: 1
+  type: 0
+  requiringModules: []
+  breedType: 0
+  implantSlot: 0
+  implantWeight: 1
+  isLegendary: 0

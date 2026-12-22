@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af574a01cb13603449fa6f133b0153cc, type: 3}
+  m_Name: Charged Asteroids
+  m_EditorClassIdentifier: 
+  _environmentObjects:
+  - _sample: {fileID: 3018917793387868234, guid: 405304facccdda14784ceac5fc361a47,
+      type: 3}
+    _chance: 100
+  - _sample: {fileID: 3018917793387868234, guid: 89e939b335dd7cc4a9e327517f3257bd,
+      type: 3}
+    _chance: 30
+  - _sample: {fileID: 3018917793387868234, guid: 30f56f5344dabf248aa52d77ce2ff02e,
+      type: 3}
+    _chance: 10
+  _selectionCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: Infinity
+      outSlope: Infinity
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 100
+      value: 1
+      inSlope: Infinity
+      outSlope: Infinity
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 130
+      value: 2
+      inSlope: Infinity
+      outSlope: Infinity
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

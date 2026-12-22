@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sol
+  m_Shader: {fileID: 4800000, guid: 872c888a652018247bf8bac8297be42f, type: 3}
+  m_ShaderKeywords: ETC1_EXTERNAL_ALPHA
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _AnimationSpeed: 15
+    - _AnimationTime: -1
+    - _Brightness: 1
+    - _CoronaFalloff: 2
+    - _CoronaIntensity: 1
+    - _CoronaRayScale: 10
+    - _CoronaRays: 0.758
+    - _CoronaSpeed: 0.4
+    - _CoronaThickness: 0.09
+    - _FlowAngle: 0
+    - _FlowStrength: 1
+    - _InnerEdgeBrightness: 0.35
+    - _InnerGradientPower: 1
+    - _InnerGradientStrength: 0.65
+    - _Opacity: 1
+    - _PixelsPerUnit: 32
+    - _ProminenceCount: 9.09
+    - _ProminenceHeight: 0.11
+    - _ProminenceIntensity: 1.6
+    - _ProminenceSpeed: 0.25
+    - _ProminenceWidth: 0.025
+    - _Prominences: 0
+    - _Radius: 0.71
+    - _RimIntensity: 1.4
+    - _RimWidth: 0.01
+    - _Seed: 0
+    - _SpotCoverage: 0.128
+    - _SpotDarkness: 0.716
+    - _SpotDetail: 0.441
+    - _SpotScale: 1
+    - _SpotSpeed: 0.04
+    - _SpotWarpStrength: 2
+    - _SurfaceContrast: 1.8
+    - _SurfaceScale: 20
+    - _SurfaceStrength: 0.85
+    - _Temperature: 2000
+    - _TemperatureWeight: 1
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CoronaColor: {r: 1, g: 0.3509255, b: 0, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}

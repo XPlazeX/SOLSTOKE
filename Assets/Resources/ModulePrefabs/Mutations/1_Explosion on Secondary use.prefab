@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8379013807523711615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7589677488910846729}
+  - component: {fileID: 7734801646104407738}
+  - component: {fileID: 4221698083603709778}
+  m_Layer: 0
+  m_Name: 1_Explosion on Secondary use
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7589677488910846729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8379013807523711615}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -36.57948, y: 2222.4343, z: -157.97931}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7734801646104407738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8379013807523711615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a701986aea9db244389f491c6b9e0263, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  selfLoadOnStart: 0
+  explosion: {fileID: 4221698083603709778}
+--- !u!114 &4221698083603709778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8379013807523711615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 656fd471c08527b4191f171a2096183b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _explosionCode: 0
+  _explodeOnEveryHit: 1
+  _explosionObject: {fileID: 293243478673765830, guid: 3e6d371ec0bd8784ab65c860addbd27c,
+    type: 3}
+  _mute: 0
+  _modParams: 1
+  _color: {r: 1, g: 0.19215687, b: 0.19215687, a: 1}
+  _scale: 2
+  _shakePower: 0
+  _modDamage: 1
+  _damageBundle:
+    damageKey: 1
+    damageValue: 10
+    shieldDamageMultiplier: 1
+    asteroidDamageMultiplier: 1
+    armorPenetration: 0
+    stunAmount: 0
+    structuralDamage: 0
+    ignoreOneShotProtection: 0
+    crucibleDamage: 0
+    regeneratingValue: 0
+    cycles: 1
+    damageTag: 0
+  _damage: 0

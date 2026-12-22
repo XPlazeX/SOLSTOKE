@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d24a7debf3ee7f24c9e271d8de1ba4c4, type: 3}
+  m_Name: StarProfile
+  m_EditorClassIdentifier: 
+  starId: _star
+  starPrefab: {fileID: 1943836269764522319, guid: 3c756550ffe47c343a21b4f2546f6d27,
+    type: 3}
+  maxHeat: 1000
+  startHeat: 100
+  heatProgressionSteps: c8000000f4010000
+  crucibleAreas:
+  - range: 10
+    effeciency: 1
+  - range: 35
+    effeciency: 0.5
+  - range: 999
+    effeciency: 0.2
+  coronaSizeProgression: {x: 3, y: 5}
+  baseCoronaRegenReload: 0.2
+  radiusRange: {x: 0.1455, y: 1}
+  completedSize: 1.33
+  tintProgression:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  temperatureRange: {x: 1000, y: 2200}
+  brightnessRange: {x: 1, y: 2}
+  completedBrightness: 5
+  coronaThicknessRange: {x: 0.09, y: 0.3}
+  glowSizeRange: {x: 0.4, y: 2}
+  glowGradient:
+    serializedVersion: 2
+    key0: {r: 0.4528302, g: 0, b: 0, a: 1}
+    key1: {r: 1, g: 0.5506037, b: 0, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  starwindGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 0.56593406, b: 0, a: 1}
+    key1: {r: 1, g: 0, b: 0.041268826, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 31426
+    ctime2: 65535
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  starwindLifetimeRange: {x: 0.5, y: 4}
+  starwindEmissionRange: {x: 10, y: 60}
