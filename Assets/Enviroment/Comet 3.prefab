@@ -117,7 +117,7 @@ MonoBehaviour:
   ramFromStunTime: 2
   crucibleDamage: 0
   deathAtCrucible: 1
-  mass: 1
+  mass: 0.33
   _minMaxSpeed: {x: 8, y: 15}
   deadZoneCheckTime: 0.5
 --- !u!96 &8354922504341434384

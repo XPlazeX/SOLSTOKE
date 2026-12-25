@@ -8,6 +8,7 @@ public class ExplosionObject : PooledObject
     [SerializeField] private float waitTime;
     [Header("Damage")]
     [SerializeField] private StaticBullet explosionDamageObject;
+    [SerializeField] private float colliderLifetime = 0.4f;
     [Header("Particle Systems")]
     [SerializeField] private ParticleSystem[] immediateParticleSystems = new ParticleSystem[0];
     [SerializeField] private ParticleSystem[] particleSystems = new ParticleSystem[0];
@@ -20,6 +21,8 @@ public class ExplosionObject : PooledObject
 
     private float _timer;
     private float _animationTime;
+    private float _colliderDisableTime;
+    private bool _damageCollidersActive;
     private bool _sounded = false;
     private Vector3 _initialScale;
     private Collider2D[] _damageColliders = new Collider2D[0];
@@ -43,9 +46,10 @@ public class ExplosionObject : PooledObject
     {
         base.ResetState();
         IsDetonated = false;
+        _damageCollidersActive = false;
         transform.localScale = _initialScale;
         for (int i = 0; i < _damageColliders.Length; i++)
-            _damageColliders[i].enabled = waitTime <= 0f && _initialColliderStates[i];
+            _damageColliders[i].enabled = waitTime <= 0f && colliderLifetime > 0f && _initialColliderStates[i];
 
         for (int i = 0; i < particleSystems.Length; i++)
         {
@@ -98,8 +102,10 @@ public class ExplosionObject : PooledObject
         if (!IsDetonated)
         {
             IsDetonated = true;
+            _damageCollidersActive = _damageColliders.Length > 0 && colliderLifetime > 0f;
+            _colliderDisableTime = _timer + colliderLifetime;
             for (int i = 0; i < _damageColliders.Length; i++)
-                _damageColliders[i].enabled = _initialColliderStates[i];
+                _damageColliders[i].enabled = _damageCollidersActive && _initialColliderStates[i];
             for (int i = 0; i < particleSystems.Length; i++)
                 particleSystems[i].Play();
             if (!_sounded && sound != null)
@@ -108,6 +114,13 @@ public class ExplosionObject : PooledObject
                 _sounded = true;
             }
             Detonated?.Invoke();
+        }
+
+        if (_damageCollidersActive && _timer >= _colliderDisableTime)
+        {
+            _damageCollidersActive = false;
+            for (int i = 0; i < _damageColliders.Length; i++)
+                _damageColliders[i].enabled = false;
         }
 
         float elapsedTimer = _timer - waitTime;
@@ -119,7 +132,7 @@ public class ExplosionObject : PooledObject
 
         if (explosionAnimatedMask != null) explosionAnimatedMask.Evaluate(elapsedTimer);
 
-        if (_timer >= _animationTime)
+        if (_timer >= _animationTime && !_damageCollidersActive)
         {
             Release();
         }

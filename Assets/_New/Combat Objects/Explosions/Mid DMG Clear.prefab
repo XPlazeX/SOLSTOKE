@@ -102,6 +102,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waitTime: 0
   explosionDamageObject: {fileID: 162937435172135937}
+  colliderLifetime: 0.28
+  immediateParticleSystems: []
   particleSystems: []
   explosionAnimatedLayers:
   - waitTime: 0
@@ -225,7 +227,8 @@ MonoBehaviour:
   _damageBundleVersion: 1
   _damageKey: 1
   _damageValue: 50
-  _hoverable: 0
+  auraDamage: 0
+  auraDamageTick: 0.25
 --- !u!50 &2997197942480615223
 Rigidbody2D:
   serializedVersion: 4

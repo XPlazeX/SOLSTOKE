@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 369023766849010391}
   - component: {fileID: 6489520924512503110}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Halo_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 2642166268693553109}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.107, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.5}
   m_Children: []
   m_Father: {fileID: 5500839470369327556}
   m_RootOrder: 0
@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 7018158432618105439}
   - component: {fileID: -7579853108204948340}
   - component: {fileID: -1984255184200167835}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BlasterBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ SpriteRenderer:
   m_SortingOrder: 5
   m_Sprite: {fileID: 5270420570821549803, guid: d393de212b6e36d428fe29708de66cca,
     type: 3}
-  m_Color: {r: 1, g: 0.19215687, b: 0.19215687, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

@@ -22,7 +22,7 @@ public class CrucibleCatcher : MonoBehaviour
     private Vector3 _tensionStartOffset;
 
     private void Start() {
-        _cursor.SetVisible(false);
+        _cursor.SetVisible(_catchState == CatchState.Awaiting);
     }
 
     public bool TryRequestCatch(System.Action onCompleted)

@@ -1,5 +1,6 @@
 using UnityEngine;
 using DamageSystem;
+using System.Collections.Generic;
 
 public class StaticBullet : MonoBehaviour, ISerializationCallbackReceiver
 {
@@ -9,7 +10,8 @@ public class StaticBullet : MonoBehaviour, ISerializationCallbackReceiver
     [SerializeField, HideInInspector] private int _damageBundleVersion;
     [SerializeField, HideInInspector] private DamageKey _damageKey = DamageKey.Everything;
     [SerializeField, HideInInspector] private int _damageValue;
-    [SerializeField] private bool _hoverable;
+    [SerializeField] private bool auraDamage;
+    [SerializeField] private float auraDamageTick = 0.25f;
 
     public int ModdedDamage
     {
@@ -28,6 +30,11 @@ public class StaticBullet : MonoBehaviour, ISerializationCallbackReceiver
     }
 
     public bool IsModdedDamage {get; private set;} = false;
+    public bool IsAura { get => auraDamage; set => auraDamage = value; }
+    public DamageBundle DMGBundle => IsModdedDamage ? _moddedDamageBundle : damageBundle;
+
+    private List<IDamagable> _cachedKeys = new List<IDamagable>();
+    private Dictionary<IDamagable, float> _cachedTargets = new Dictionary<IDamagable, float>();
     private DamageBundle _moddedDamageBundle;
 
     private void OnDisable() {
@@ -35,6 +42,18 @@ public class StaticBullet : MonoBehaviour, ISerializationCallbackReceiver
         {
             IsModdedDamage = false;
             _moddedDamageBundle = null;
+        }
+    }
+
+    void Update()
+    {
+        _cachedKeys.Clear();
+        _cachedKeys.AddRange(_cachedTargets.Keys);
+
+        for (int i = 0; i < _cachedKeys.Count; i++)
+        {
+            _cachedTargets[_cachedKeys[i]] -= Time.deltaTime;
+            if (_cachedTargets[_cachedKeys[i]] <= 0f) _cachedTargets.Remove(_cachedKeys[i]);
         }
     }
 
@@ -57,22 +76,45 @@ public class StaticBullet : MonoBehaviour, ISerializationCallbackReceiver
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
-        EnsureDamageBundle();
+        if (auraDamage) return;
         IDamagable idamagable = other.GetComponentInParent<IDamagable>();
 
         if (idamagable == null)
             return;
 
-        Collided?.Invoke(other.gameObject);
+        EnsureDamageBundle();
 
         if (!IsModdedDamage)
-            AttackObject.InflictDamage(idamagable, damageBundle, out bool killed);
+        {
+            if (AttackObject.InflictDamage(idamagable, damageBundle, out bool killed)) Collided?.Invoke(other.gameObject);
+        }
         else
         {
-            AttackObject.InflictDamage(idamagable, _moddedDamageBundle, out bool killed);
+            if (AttackObject.InflictDamage(idamagable, _moddedDamageBundle, out bool killed)) Collided?.Invoke(other.gameObject);
         }
-            
+    }
 
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (!auraDamage) return;
+
+        IDamagable idamagable = other.GetComponentInParent<IDamagable>();
+
+        if (idamagable == null || _cachedTargets.ContainsKey(idamagable))
+            return;
+
+        EnsureDamageBundle();
+        
+        if (!IsModdedDamage)
+        {
+            if (AttackObject.InflictDamage(idamagable, damageBundle, out bool killed)) Collided?.Invoke(other.gameObject);
+        }
+        else
+        {
+            if (AttackObject.InflictDamage(idamagable, _moddedDamageBundle, out bool killed)) Collided?.Invoke(other.gameObject);
+        }
+
+        _cachedTargets[idamagable] = auraDamageTick;
     }
 
     public void OnBeforeSerialize() => EnsureDamageBundle();

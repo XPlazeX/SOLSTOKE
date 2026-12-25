@@ -33,6 +33,7 @@ public class EnemyAIRoot : MonoBehaviour
     [SerializeField, Min(0f)] private float fallAcceleration = 5f;
 
     protected float _startSpeed;
+    private float _localSpeedMultiplier = 1f;
     private float _speedBoost = 0f;
     private float _speedBoostTimer = 0f;
     private float _localMobility = 1f;

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe49795e9d4772543b2675549d8003b4, type: 3}
+  m_Name: Debug Elite SpawnCardPool
+  m_EditorClassIdentifier: 
+  spawnCards:
+  - {fileID: 11400000, guid: ea8ce338d6b64864f92909557052f5bf, type: 2}
+  - {fileID: 11400000, guid: 9bceebc7c6e494f439b217a36d320eb3, type: 2}
+  - {fileID: 11400000, guid: 51341f9712d7a9c4e8122832d13bf5f3, type: 2}
+  - {fileID: 11400000, guid: 7c31814afb81deb48b4914be68da8a9b, type: 2}

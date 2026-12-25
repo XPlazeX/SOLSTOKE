@@ -1,0 +1,8 @@
+ELITE_1=<color=#FF005D>элитная
+ELITE_2=<color=#FF005D>волна
+WIN_1=<color=#FFB72A>звезда
+WIN_2=<color=#FFB72A>готова
+DEATH_1=<color=#3D3D3D>нужно
+DEATH_2=<color=#3D3D3D>согреться
+DEFEAT_1=<color=#7E0300>звезда
+DEFEAT_2=<color=#7E0300>погасла

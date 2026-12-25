@@ -9,6 +9,7 @@ public class Crucible : MonoBehaviour
     public static event System.Action<int> HealthChanged;
     public static event System.Action StarCompletedEvent;
     public static event System.Action DefeatedEvent;
+    public event System.Action UpgradeAvailabilityChanged;
 
     [SerializeField] private DamageKey _damageKey = DamageKey.Player;
     [SerializeField] private int targetHealth = 1000;
@@ -35,6 +36,9 @@ public class Crucible : MonoBehaviour
 
     public int Health => _currentHealth;
     public int MaxHealth => _maxHealth;
+    public StarProfile HeatProfile => _starProfile;
+    public int PeakHeat { get; private set; }
+    public bool HasPendingUpgrade { get; private set; }
 
     public static Vector3 Position => instance == null ? Vector3.zero : instance.transform.position;
     public static Transform Transform => instance == null ? null : instance.transform;
@@ -93,24 +97,31 @@ public class Crucible : MonoBehaviour
         corona.SetupFromStarProfile(starProfile);
 
         _maxHealth = Mathf.Max(0, _starProfile.MaxHeat);
-        SetHealth(_starProfile.StartHeat, false);
-
         _upgradeIndex = 0;
+        PeakHeat = 0;
+        SetHealth(_starProfile.StartHeat, false);
     }
 
     private void SetHealth(int health, bool animate = true)
     {
         if (_defeated) return;
-        if (_upgradeIndex < _starProfile.HeatProgressionSteps.Length
+        int previousHealth = _currentHealth;
+        if (!_starCompleted)
+            _currentHealth = Mathf.Clamp(health, 0, _maxHealth);
+        PeakHeat = Mathf.Max(PeakHeat, _currentHealth);
+
+        if (_currentHealth > 0 && _upgradeIndex < _starProfile.HeatProgressionSteps.Length
             && _currentHealth >= _starProfile.HeatProgressionSteps[_upgradeIndex])
         {
             if (catcher.TryRequestCatch(OpenMutationsUpgrade))
-                _upgradeIndex ++;
+            {
+                _upgradeIndex++;
+                HasPendingUpgrade = true;
+                UpgradeAvailabilityChanged?.Invoke();
+            }
         }
         if (_starCompleted) return;
 
-        int previousHealth = _currentHealth;
-        _currentHealth = Mathf.Clamp(health, 0, _maxHealth);
         corona.SetRadius(Mathf.Lerp(
             _starProfile.CoronaSizeProgression.x, _starProfile.CoronaSizeProgression.y,
             (float)_currentHealth / _maxHealth));
@@ -212,6 +223,8 @@ public class Crucible : MonoBehaviour
 
     private void OpenMutationsUpgrade()
     {
+        HasPendingUpgrade = false;
+        UpgradeAvailabilityChanged?.Invoke();
         upgradesUI.OpenPanel(UpgradeStageType.MutationsChoice);
     }
 

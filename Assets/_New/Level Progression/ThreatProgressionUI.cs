@@ -1,51 +1,98 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine;
 
 public class ThreatProgressionUI : MonoBehaviour
 {
     [SerializeField] private ThreatController threatController;
-    [SerializeField] private Image threatFill;
-    [SerializeField] private GameObject[] threatStepIndicators;
+    [SerializeField] private ProgressBarVisual bar = new ProgressBarVisual();
 
-    void OnEnable()
+    private LevelThreatProgressionData progressionData;
+    private float[] cumulativeThreat;
+    private float displayedProgress;
+
+    private void OnEnable()
     {
         if (threatController == null)
-        {
-            threatController = GameObject.FindObjectOfType<ThreatController>();
-        }
+            threatController = FindObjectOfType<ThreatController>();
+        if (threatController == null) return;
 
-        if (threatController != null)
-        {
-            threatController.ThreatChanged += OnThreatChanged;
-            threatController.ThreatStepChanged += OnThreatStepChanged;
-            OnThreatChanged(threatController.CurrentThreat);
-            OnThreatStepChanged(threatController.CurrentThreatStep);
-        }
+        threatController.ProgressionConfigured += SyncProgression;
+        threatController.ThreatChanged += OnThreatChanged;
+        SyncProgression();
     }
 
-    void OnDisable()
-    {
-        if (threatController != null)
-        {
-            threatController.ThreatChanged -= OnThreatChanged;
-            threatController.ThreatStepChanged -= OnThreatStepChanged;
-        }
-    }
-
-    public void OnThreatChanged(float t)
+    private void OnDisable()
     {
         if (threatController == null) return;
 
-        threatFill.fillAmount = threatController.Maxed ? 1f : threatController.CurrentThreatNormalized;
+        threatController.ThreatChanged -= OnThreatChanged;
+        threatController.ProgressionConfigured -= SyncProgression;
     }
 
-    public void OnThreatStepChanged(int s)
+    private void Update()
     {
-        if (threatController == null) return;
+        bar.UpdatePulse(Time.unscaledDeltaTime);
+    }
 
-        for (int i = 0; i < threatStepIndicators.Length; i++)
+    private void SyncProgression()
+    {
+        progressionData = threatController.ProgressionData;
+        int stepCount = progressionData != null ? Mathf.Max(0, progressionData.MaxThreatStep) : 0;
+        cumulativeThreat = new float[stepCount + 1];
+
+        // Each stage pays the cost of entering the next stage.
+        for (int i = 0; i < stepCount; i++)
         {
-            threatStepIndicators[i].SetActive(i < s);
+            cumulativeThreat[i + 1] = cumulativeThreat[i] + Mathf.Max(0f, progressionData.GetThreatStep(i).requiringThreat);
+        }
+
+        bar.SetMarkerCount(stepCount);
+        for (int i = 0; i < stepCount; i++)
+        {
+            float position = i == stepCount - 1 ? 1f : Normalize(cumulativeThreat[i + 1]);
+            bar.PositionMarker(i, position);
+        }
+
+        bar.ResetPulse();
+        displayedProgress = ReadProgress();
+        bar.SetProgress(displayedProgress);
+        UpdateMilestones();
+    }
+
+    private void OnThreatChanged(float _)
+    {
+        if (progressionData != threatController.ProgressionData) return;
+
+        float progress = ReadProgress();
+        if (progress > displayedProgress)
+        {
+            displayedProgress = progress;
+            bar.SetProgress(progress);
+            bar.Pulse();
+        }
+
+        UpdateMilestones();
+    }
+
+    private float ReadProgress()
+    {
+        if (progressionData == null) return 0f;
+        if (threatController.Maxed) return 1f;
+
+        float completedThreat = cumulativeThreat[threatController.CurrentThreatStep];
+        return Normalize(completedThreat + threatController.CurrentThreat);
+    }
+
+    private float Normalize(float threat)
+    {
+        float totalThreat = cumulativeThreat[cumulativeThreat.Length - 1];
+        return totalThreat > 0f ? Mathf.Clamp01(threat / totalThreat) : 0f;
+    }
+
+    private void UpdateMilestones()
+    {
+        for (int i = 0; i < cumulativeThreat.Length - 1; i++)
+        {
+            bar.SetMarkerReached(i, i < threatController.CurrentThreatStep);
         }
     }
 }

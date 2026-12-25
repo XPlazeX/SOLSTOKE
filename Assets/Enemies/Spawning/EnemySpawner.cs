@@ -52,8 +52,8 @@ public class EnemySpawner : MonoBehaviour
         DamageBody body = Instantiate(dbSample, spawnPosition, Quaternion.Euler(0f, 0f, 180f));
         // Inactive prefab assets must finish Awake before health is read.
         body.gameObject.SetActive(true);
-        if (eliteSpawn && elitizerManager != null)
-            elitizerManager.Elitize(body);
+        // if (eliteSpawn && elitizerManager != null)
+        //     elitizerManager.Elitize(body);
 
         return InitializeEnemy(body, eliteSpawn, weight, isBoss);
     }

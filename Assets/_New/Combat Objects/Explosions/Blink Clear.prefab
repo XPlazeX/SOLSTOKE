@@ -98,6 +98,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waitTime: 0
   explosionDamageObject: {fileID: 0}
+  colliderLifetime: 0
+  immediateParticleSystems: []
   particleSystems: []
   explosionAnimatedLayers:
   - waitTime: 0

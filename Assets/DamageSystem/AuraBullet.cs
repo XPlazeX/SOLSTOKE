@@ -9,7 +9,7 @@ public class AuraBullet : Bullet
 
     protected override void Awake() {
         base.Awake();
-        Pierces = 999999;
+        Pierces = int.MaxValue;
         _collider = GetComponent<Collider2D>();
         _ignoreForce = true;
     }

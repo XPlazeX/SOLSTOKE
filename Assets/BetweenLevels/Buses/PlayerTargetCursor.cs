@@ -11,9 +11,13 @@ public class PlayerTargetCursor : MonoBehaviour
     private bool _active = true;
     private bool _visible  = true;
 
-    private void Start() 
+    private void Awake()
     {
         _sr = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
+    {
         _targetingTransform = transform.parent;
 
         transform.SetParent(null);

@@ -5,6 +5,7 @@ public class ThreatController : MonoBehaviour
 {
     public event Action<float> ThreatChanged;
     public event Action<int> ThreatStepChanged;
+    public event Action ProgressionConfigured;
 
     [SerializeField] private bool debug = true;
     [SerializeField] private LevelThreatProgressionData debugThreatProgressionData;
@@ -19,6 +20,7 @@ public class ThreatController : MonoBehaviour
     public float CurrentThreat => _currentThreat;
     public int CurrentThreatStep => _currentThreatStep;
     public bool Maxed => _maxed;
+    public LevelThreatProgressionData ProgressionData => _threatProgressionData;
     public float CurrentThreatNormalized => _currentThreat / _currentStepMaxThreat;
 
     private void OnEnable() 
@@ -40,6 +42,7 @@ public class ThreatController : MonoBehaviour
     {
         _threatProgressionData = threatProgressionData;
         SetThreatStep(0);
+        ProgressionConfigured?.Invoke();
     }
 
     public void AddThreat(float threat)
@@ -69,7 +72,7 @@ public class ThreatController : MonoBehaviour
         LevelThreatStep threatStep = _threatProgressionData.GetThreatStep(_currentThreatStep);
         _currentThreat = 0f;
         _currentStepMaxThreat = threatStep.requiringThreat;
-        spawnDirector.SetProgressionDifficulty(_currentThreatStep, threatStep.budgetGrowthMultiplier, threatStep.maxWeightMultiplier);
+        spawnDirector.SetProgressionDifficulty(_currentThreatStep, threatStep.budgetGrowthMultiplier, threatStep.maxWeightMultiplier, index == 0 ? false : true);
 
         _maxed = _currentThreatStep >= _threatProgressionData.MaxThreatStep;
 

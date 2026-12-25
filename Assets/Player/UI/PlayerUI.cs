@@ -27,8 +27,15 @@ public class PlayerUI: MonoBehaviour
     [Header("Sounds")]
     [SerializeField] private SoundObject[] _damageTakens;
     [SerializeField] private SoundObject _manyDamageTaken;
+    [Header("Messages")]
+    [SerializeField] private BigMessagesUI bigMessagesUI;
+    [SerializeField] private LocalizedString[] deathPenaltyBigLocalizedMessages;
+    [SerializeField] private LocalizedString[] eliteSpawnBigLocalizedMessages;
+    [SerializeField] private LocalizedString[] winBigLocalizedMessages;
+    [SerializeField] private LocalizedString[] defeatBigLocalizedMessages;
 
     private bool _deathPenalted;
+    private SpawnDirector _spawnDirector;
 
     public enum Effect
     {
@@ -62,11 +69,20 @@ public class PlayerUI: MonoBehaviour
         _playerShipState.DeathPenalted += RefreshHealthState;
         _playerShipState.StableStated += RefreshHealthState;
 
+        _spawnDirector = FindObjectOfType<SpawnDirector>();
+        if (_spawnDirector != null) _spawnDirector.EliteSpawned += OnElitesSpawn;
+        Crucible.StarCompletedEvent += OnWinned;
+        Crucible.DefeatedEvent += OnDefeated;
+
         RefreshHealthState();
     }
 
     private void OnDisable()
     {
+        if (_spawnDirector != null) _spawnDirector.EliteSpawned -= OnElitesSpawn;
+        Crucible.StarCompletedEvent -= OnWinned;
+        Crucible.DefeatedEvent -= OnDefeated;
+
         if (_playerShipState == null)
             return;
 
@@ -82,6 +98,7 @@ public class PlayerUI: MonoBehaviour
         if (_playerShipState.IsDeathPenalty && !_deathPenalted)
         {
             colorFilter.TransitionTo(deathPenaltyColor, false);
+            bigMessagesUI.ShowMessage(deathPenaltyBigLocalizedMessages);
             _deathPenalted = true;
         } else if (!_playerShipState.IsDeathPenalty && _deathPenalted)
         {
@@ -173,4 +190,17 @@ public class PlayerUI: MonoBehaviour
     public void SetCriticalState(bool tog) => _stateAnimator.SetBool("CriticalState", tog);
     public void TriggerPreDeath() => _stateAnimator.SetTrigger("PreDeath");
     public void Flash() => _stateAnimator.SetTrigger("Flash");
+
+    private void OnDefeated()
+    {
+        bigMessagesUI.ShowMessage(defeatBigLocalizedMessages);
+    }
+    private void OnWinned()
+    {
+        bigMessagesUI.ShowMessage(winBigLocalizedMessages);
+    }
+    private void OnElitesSpawn()
+    {
+        bigMessagesUI.ShowMessage(eliteSpawnBigLocalizedMessages);
+    }
 }

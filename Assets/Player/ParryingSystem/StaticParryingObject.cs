@@ -43,9 +43,4 @@ public class StaticParryingObject : MonoBehaviour
         }
         //canHeal = false;
     }
-
-    // protected override void SetDefaultStats()
-    // {
-    //     canHeal = true;
-    // }
 }

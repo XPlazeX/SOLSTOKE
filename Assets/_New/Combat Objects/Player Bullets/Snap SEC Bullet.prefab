@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 369023766849010391}
   - component: {fileID: 6489520924512503110}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Halo_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24,8 +24,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2642166268693553109}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.107, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.011, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children: []
   m_Father: {fileID: 5500839470369327556}
@@ -70,7 +70,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: bdde1f4616f3f1d4f9e81e1c744b4016, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8389681d310b83641891cb4577d56705, type: 3}
   m_Color: {r: 1, g: 0, b: 0.028783798, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -91,13 +91,13 @@ GameObject:
   m_Component:
   - component: {fileID: 7491891597996198110}
   - component: {fileID: 2943045183368424774}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Trail Printer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7491891597996198110
 Transform:
   m_ObjectHideFlags: 0
@@ -135,12 +135,13 @@ GameObject:
   m_Component:
   - component: {fileID: 5500839470369327556}
   - component: {fileID: 6301609241194541591}
+  - component: {fileID: 6341680572217943044}
   - component: {fileID: 6149396609532520741}
   - component: {fileID: 965381140312984591}
   - component: {fileID: 7018158432618105439}
   - component: {fileID: -7579853108204948340}
-  m_Layer: 0
-  m_Name: Sligshot Bullet
+  m_Layer: 14
+  m_Name: Snap SEC Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -201,9 +202,9 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: -7021636285711633972, guid: d393de212b6e36d428fe29708de66cca,
+  m_Sprite: {fileID: -2247554775449858254, guid: d393de212b6e36d428fe29708de66cca,
     type: 3}
-  m_Color: {r: 1, g: 0.19215687, b: 0.19215687, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -213,6 +214,50 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6341680572217943044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7644595582373362196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5865cdb5d78cbf458c9e6c965eb46c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lifetimeGradient:
+    serializedVersion: 2
+    key0: {r: 0.24528301, g: 0.119170524, b: 0.119170524, a: 1}
+    key1: {r: 1, g: 0, b: 0, a: 1}
+    key2: {r: 1, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 32768
+    ctime2: 65535
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  spriteRenderers:
+  - {fileID: 6301609241194541591}
+  - {fileID: 6489520924512503110}
 --- !u!114 &6149396609532520741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,15 +289,15 @@ MonoBehaviour:
   _shieldDamageMultiplier: 1.5
   _asteroidDamageMultiplier: 1
   _otherDeathResource: 0
-  _lifetime: 1.6
-  _speed: 20
+  _lifetime: 0.2
+  _speed: 25
   _acceleration: 0
   _accelerationWaitTime: 0
   _deccelerateBeforeAccelearating: 0
   _topDeccelearateSpeed: 0
   _topAcceleratedSpeed: 0
   _piercingTargets: 1
-  _explodeOnTimer: 1
+  _explodeOnTimer: 0
 --- !u!50 &965381140312984591
 Rigidbody2D:
   serializedVersion: 4
@@ -291,14 +336,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.15625, y: 0.5}
+    oldSize: {x: 0.6875, y: 0.21875}
     newSize: {x: 0.28125, y: 0.4375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.266, y: 0.5}
+  m_Size: {x: 0.75, y: 0.4}
   m_EdgeRadius: 0
 --- !u!114 &-7579853108204948340
 MonoBehaviour:
@@ -318,8 +363,8 @@ MonoBehaviour:
     type: 3}
   _mute: 0
   _modParams: 1
-  _color: {r: 1, g: 0.19215687, b: 0.19215687, a: 1}
-  _scale: 1
+  _color: {r: 1, g: 0, b: 0, a: 1}
+  _scale: 1.5
   _shakePower: 0
   _modDamage: 1
   _damageBundle:
@@ -346,7 +391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9162119762011411102}
   - component: {fileID: 7501658831561254277}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Trail
   m_TagString: Untagged
   m_Icon: {fileID: 0}

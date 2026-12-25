@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5182018961617003048}
   - component: {fileID: 8389996248171070227}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Halo_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70,7 +70,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: 2a2c2192e0aeeef40864adcacc824be7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bdde1f4616f3f1d4f9e81e1c744b4016, type: 3}
   m_Color: {r: 1, g: 0.5882353, b: 0.050980397, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -96,8 +96,8 @@ GameObject:
   - component: {fileID: 965381140312984591}
   - component: {fileID: 7018158432618105439}
   - component: {fileID: -5441174016827092469}
-  m_Layer: 0
-  m_Name: 0
+  m_Layer: 15
+  m_Name: CMN Fast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -157,7 +157,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 571974552004612012, guid: d393de212b6e36d428fe29708de66cca, type: 3}
+  m_Sprite: {fileID: 7815590021801867920, guid: d393de212b6e36d428fe29708de66cca,
+    type: 3}
   m_Color: {r: 1, g: 0.5379277, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -243,8 +244,8 @@ MonoBehaviour:
   _shieldDamageMultiplier: 1
   _asteroidDamageMultiplier: 1
   _otherDeathResource: 0
-  _lifetime: 5
-  _speed: 4.5
+  _lifetime: 2
+  _speed: 8
   _acceleration: 0
   _accelerationWaitTime: 0
   _deccelerateBeforeAccelearating: 0
@@ -290,7 +291,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.25, y: 0.25}
+    oldSize: {x: 0.15625, y: 0.375}
     newSize: {x: 0.15625, y: 0.46875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

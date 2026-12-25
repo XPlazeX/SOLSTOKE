@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 264919266580051434}
   - component: {fileID: 513483554607783802}
   m_Layer: 0
-  m_Name: 1_Slingshot
+  m_Name: Snap SEC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

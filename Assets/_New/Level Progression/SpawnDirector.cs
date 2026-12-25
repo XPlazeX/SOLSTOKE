@@ -2,14 +2,18 @@
 
 public class SpawnDirector : MonoBehaviour
 {
+    public event System.Action EliteSpawned;
+
     [SerializeField] private float baseBudgetGrowthSpeed = 0.2f;
     [SerializeField] private float baseSpawnedWeightCap = 5f;
     [SerializeField] private float initialTime = 3f;
     [SerializeField] private float budgetCostRandomizing = 1.2f;
     [SerializeField] private bool debug = true;
     [SerializeField] private SpawnCardPool debugSpawnCardPool;
+    [SerializeField] private SpawnCardPool debugEliteSpawnCardPool;
     
     private SpawnCardPool _spawnCardPool;
+    private SpawnCardPool _eliteSpawnCardPool;
     private float _currentBudget;
     private float _budgetGrowthSpeed;
     private float _spawnedWeightBorder;
@@ -21,12 +25,14 @@ public class SpawnDirector : MonoBehaviour
     private int _playingSpawnRequestCycle;
     private int _progressionStep;
     private bool _stopped;
+    private bool _nextElite;
+    private bool _isSelectedEliteCard;
 
     private int GetProgressionStep() => _progressionStep;
 
     void Start()
     {
-        if (debug) Setup(debugSpawnCardPool);
+        if (debug) Setup(debugSpawnCardPool, debugEliteSpawnCardPool);
     }
 
     void OnEnable()
@@ -39,13 +45,14 @@ public class SpawnDirector : MonoBehaviour
         Crucible.StarCompletedEvent -= Stop;
     }
 
-    public void Setup(SpawnCardPool cardPool)
+    public void Setup(SpawnCardPool cardPool, SpawnCardPool eliteCardPool)
     {
         _spawnCardPool = debug ? debugSpawnCardPool : cardPool;
+        _eliteSpawnCardPool = debug ? debugEliteSpawnCardPool : eliteCardPool;
         _currentBudget = 0;
         _spawnCooldown = initialTime;
         SelectNextSpawnCard();
-        SetProgressionDifficulty(0, 1f, 1f);
+        SetProgressionDifficulty(0, 1f, 1f, false);
     }
 
     public void Stop()
@@ -53,11 +60,12 @@ public class SpawnDirector : MonoBehaviour
         _stopped = true;
     }
 
-    public void SetProgressionDifficulty(int progressionStep, float budgetGrowthSpeedMultiplier, float spawnedWeightCapMultiplier)
+    public void SetProgressionDifficulty(int progressionStep, float budgetGrowthSpeedMultiplier, float spawnedWeightCapMultiplier, bool pickElite)
     {
         _progressionStep = progressionStep;
         _budgetGrowthSpeed = baseBudgetGrowthSpeed * budgetGrowthSpeedMultiplier;
         _spawnedWeightBorder = baseSpawnedWeightCap * spawnedWeightCapMultiplier;
+        if (pickElite) _nextElite = true;
     }
 
     void Update()
@@ -81,7 +89,12 @@ public class SpawnDirector : MonoBehaviour
 
         if (_currentBudget >= _targetBudget)
         {
-            _playingSpawnRequest = new SpawnRequest(_nextPlayingSpawnCard);
+            _playingSpawnRequest = new SpawnRequest(_nextPlayingSpawnCard, _isSelectedEliteCard);
+            if (_isSelectedEliteCard)
+            {
+                EliteSpawned?.Invoke();
+                _isSelectedEliteCard = false;
+            }
             SelectNextSpawnCard();
             _currentBudget = 0;
         }
@@ -96,7 +109,7 @@ public class SpawnDirector : MonoBehaviour
 
         for (int i = 0; i < cycles; i++)
         {
-            SpawnEnemyFormation(_playingSpawnRequest.enemySpawnFormation);
+            SpawnEnemyFormation(_playingSpawnRequest.enemySpawnFormation, _playingSpawnRequest.isElite);
         }
 
         _spawnCooldown = _playingSpawnRequest.cooldown;
@@ -117,12 +130,22 @@ public class SpawnDirector : MonoBehaviour
 
     private void SelectNextSpawnCard()
     {
-        SpawnCard card = _spawnCardPool.GetRandomSpawnCard(GetProgressionStep());
+        SpawnCard card = null;
+        if (_nextElite)
+        {
+            card = _eliteSpawnCardPool.GetRandomSpawnCard(GetProgressionStep());
+            _nextElite = false;
+            _isSelectedEliteCard = true;
+        } else
+        {
+            card = _spawnCardPool.GetRandomSpawnCard(GetProgressionStep());
+        }
+        
         _nextPlayingSpawnCard = card;
         _targetBudget = card.BudgetCost * Random.Range(1f / budgetCostRandomizing, 1f * budgetCostRandomizing);
     }
 
-    private float SpawnEnemyFormation(EnemySpawnFormation enemySpawnFormation)
+    private float SpawnEnemyFormation(EnemySpawnFormation enemySpawnFormation, bool isElite)
     {
         float totalWeight = 0f;
 
@@ -130,7 +153,7 @@ public class SpawnDirector : MonoBehaviour
 
         for (int i = 0; i < formation.Bodies.Length; i++)
         {
-            totalWeight += EnemySpawner.ValidatePrespawnedDamageBody(formation.Bodies[i], false).weight;
+            totalWeight += EnemySpawner.ValidatePrespawnedDamageBody(formation.Bodies[i], isElite).weight;
         }
 
         return totalWeight;
@@ -146,12 +169,14 @@ public class SpawnDirector : MonoBehaviour
         public EnemySpawnFormation enemySpawnFormation;
         public int cycles;
         public float cooldown;
+        public bool isElite;
 
-        public SpawnRequest(SpawnCard spawnCard)
+        public SpawnRequest(SpawnCard spawnCard, bool isElite)
         {
             enemySpawnFormation = spawnCard.EnemySpawnFormation;
             cycles = spawnCard.SpawnCycles;
             cooldown = spawnCard.CooldownAfterSpawn;
+            this.isElite = isElite;
         }
     }
 }

@@ -45,9 +45,9 @@ TagManager:
   - 
   - Player
   - Enemies
-  - 
-  - 
-  - 
+  - PlayerNonDamagable
+  - Player Bullets
+  - Enemy Bullets
   - 
   - 
   - 
